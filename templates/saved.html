@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Saved Properties</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+        }
+
+        .saved-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .saved-card img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+
+        .saved-info {
+            flex: 1;
+        }
+
+        .saved-info h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .saved-info p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .saved-actions a {
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-left: 10px;
+            color: white;
+        }
+
+        .view-btn {
+            background: #16a34a;
+        }
+
+        .remove-btn {
+            background: #dc2626;
+        }
+
+        .view-btn:hover {
+            background: #15803d;
+        }
+
+        .remove-btn:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+
+<h2>⭐ Saved Properties</h2>
+
+{% if properties %}
+
+    {% for p in properties %}
+        <div class="saved-card">
+
+            <img src="{{ url_for('static', filename='uploads/' + p.image) }}">
+
+            <div class="saved-info">
+                <h3>{{ p.title }}</h3>
+                <p>{{ p.city }}</p>
+                <p><b>₹ {{ p.price }}</b></p>
+            </div>
+
+            <div class="saved-actions">
+                <a href="/property/{{ p.id }}" class="view-btn">Open</a>
+                <a href="/remove-saved/{{ p.id }}" class="remove-btn">Remove</a>
+            </div>
+
+        </div>
+    {% endfor %}
+
+{% else %}
+    <p>No saved properties yet.</p>
+{% endif %}
+
+</body>
+</html>

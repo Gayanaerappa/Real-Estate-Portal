@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Property</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+        }
+
+        .wrapper {
+            width: 950px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2f3640;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .row > div {
+            flex: 1;
+        }
+
+        .btn {
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .green { background: #27ae60; }
+        .green:hover { background: #219150; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background: #2f3640;
+            color: white;
+        }
+
+        img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        a {
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .edit { color: #2980b9; }
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .edit:hover,
+        .delete-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <h2>Add New Property</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="row">
+            <div>
+                <input name="title" placeholder="Title" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <input name="city" placeholder="City" required>
+            </div>
+
+            <div>
+                <select name="type">
+                    <option>House</option>
+                    <option>Room</option>
+                    <option>Flat</option>
+                    <option>Commercial Land</option>
+                    <option>Shop</option>
+                </select>
+            </div>
+
+            <div>
+                <select name="business">
+                    <option>Sell</option>
+                    <option>Rent</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <input type="number" name="price" placeholder="Price" required>
+            </div>
+
+            <div>
+                <input type="file" name="image">
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <textarea name="description" placeholder="Description"></textarea>
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <input name="owner" placeholder="Owner">
+            </div>
+
+            <div>
+                <input name="contact" placeholder="Contact">
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <input name="features" placeholder="Features (Example: near city, parking)">
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <button type="submit" class="btn green">
+                    Save Property
+                </button>
+            </div>
+        </div>
+
+    </form>
+
+    <h2>Properties</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Title</th>
+            <th>City</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+
+        {% for p in properties %}
+        <tr>
+            <td>{{ p.id }}</td>
+
+            <td>
+                {% if p.image and p.image != "" %}
+                    <img src="{{ url_for('static', filename='uploads/' + p.image) }}">
+                {% else %}
+                    <img src="{{ url_for('static', filename='no-image.png') }}">
+                {% endif %}
+            </td>
+
+            <td>{{ p.title }}</td>
+            <td>{{ p.city }}</td>
+            <td>{{ p.type }}</td>
+            <td>₹ {{ p.price }}</td>
+
+            <td>
+                <a href="/edit-property/{{ p.id }}" class="edit">Edit</a> |
+                <button class="delete-btn" onclick="confirmDelete({{ p.id }})">Delete</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+<!-- ✅ SweetAlert Script (Only Once, Outside Loop) -->
+<script>
+function confirmDelete(id) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "Do you want to delete this property?",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = "/delete-property/" + id;
+        }
+    });
+}
+</script>
+
+</body>
+</html>

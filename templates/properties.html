@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Properties</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Available Properties</h2>
+
+{% for p in properties %}
+<div class="property-card">
+
+    <!-- Property Image -->
+    <img class="property-image" 
+         src="{{ url_for('static', filename='uploads/' + p.image) }}" 
+         alt="{{ p.title }}">
+
+    <div class="property-info">
+        <h2>{{ p.title }}</h2>
+
+        <p><b>City:</b> {{ p.city }}</p>
+        <p><b>Type:</b> {{ p.type }}</p>
+        <p><b>Business:</b> {{ p.business }}</p>
+
+        <p class="price">₹ {{ p.price }}</p>
+
+        <!-- Link to full property details -->
+        <a href="/property/{{ p.id }}" class="details-btn">Full Details</a>
+    </div>
+
+</div>
+{% endfor %}
+
+<script>
+function saveProperty(id) {
+    fetch("/save-property/" + id)
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "login_required") {
+            alert("Login required! Please login to save property.");
+            window.location.href = "/login";
+        }
+        if (data.status === "saved") {
+            alert("Property saved successfully!");
+        }
+    });
+}
+</script>
+
+</body>
+</html>

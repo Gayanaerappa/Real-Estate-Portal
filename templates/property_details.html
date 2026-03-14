@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Property Details</title>
+
+    <!-- SweetAlert Library -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+
+<div class="container">
+
+    <img src="{{ url_for('static', filename='uploads/' + property.image) }}"
+         style="width:400px; border-radius:10px;">
+    
+    <h2>{{ property.title }}</h2>
+
+    <p><b>City:</b> {{ property.city }}</p>
+    <p><b>Type:</b> {{ property.type }}</p>
+    <p><b>Business:</b> {{ property.business }}</p>
+    <p><b>Price:</b> ₹ {{ property.price }}</p>
+
+    <h3>Description</h3>
+    <p>{{ property.description }}</p>
+
+    <h3>Features</h3>
+
+    {% for feature in property.features.split(",") %}
+        <span style="
+            background:#2e7d32;
+            color:white;
+            padding:6px 10px;
+            border-radius:15px;
+            font-size:12px;
+            display:inline-block;
+            margin:4px;
+        ">
+            {{ feature.strip() }}
+        </span>
+    {% endfor %}
+
+    <br><br>
+
+    <!-- SAVE PROPERTY BUTTON -->
+    <button onclick="saveProperty({{ property.id }})" style="
+        background:#2563eb;
+        color:white;
+        border:none;
+        padding:10px 15px;
+        border-radius:5px;
+        cursor:pointer;
+    ">
+        ⭐ Save Property
+    </button>
+
+    <br><br>
+
+    <!-- ✅ PAYMENT SECTION ADDED -->
+    <h3>💳 Payment</h3>
+
+    <input type="text" id="cardNumber" placeholder="Card Number (12 digits)">
+    <input type="text" id="expiryYear" placeholder="Expiry Year (e.g. 2028)">
+    <input type="text" id="cvv" placeholder="CVV (3 digits)">
+
+    <button onclick="processPayment()" style="
+        background:#fb8c00;
+        color:white;
+        border:none;
+        padding:10px 15px;
+        border-radius:5px;
+        cursor:pointer;
+    ">
+        Pay Now
+    </button>
+
+    <h3>Price Prediction</h3>
+
+    <form method="POST">
+        <label>Select Years:</label>
+        <select name="years" required>
+            <option value="">-- Choose --</option>
+            <option value="1">1 Year</option>
+            <option value="2">2 Years</option>
+            <option value="3">3 Years</option>
+        </select>
+
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if predicted_price %}
+        <h4>Prediction Result</h4>
+        <p>Estimated Price After {{ years }} Year(s):</p>
+        <h2 style="color:#2e7d32;">₹ {{ predicted_price }}</h2>
+    {% endif %}
+
+</div>
+
+<script>
+function saveProperty(id) {
+
+    fetch("/save-property/" + id)
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.status === "login_required") {
+
+            Swal.fire({
+                title: "Login Required!",
+                text: "Please login to save property.",
+                icon: "warning",
+                confirmButtonText: "Login Now",
+                confirmButtonColor: "#2563eb",
+                backdrop: "rgba(0,0,0,0.4)"
+            }).then(() => {
+                window.location.href = "/login";
+            });
+        }
+
+        if (data.status === "saved") {
+
+            Swal.fire({
+                title: "Saved!",
+                text: "Property Saved Successfully!",
+                icon: "success",
+                confirmButtonColor: "#16a34a"
+            });
+        }
+
+        if (data.status === "already_saved") {
+
+            Swal.fire({
+                title: "Already Saved",
+                text: "You already saved this property.",
+                icon: "info",
+                confirmButtonColor: "#2563eb"
+            });
+        }
+    });
+}
+
+function processPayment() {
+
+    fetch("/check-login")
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.status === "login_required") {
+
+            Swal.fire({
+                title: "Login Required!",
+                text: "Please login to proceed payment.",
+                icon: "warning",
+                confirmButtonText: "Login Now"
+            }).then(() => {
+                window.location.href = "/login";
+            });
+
+            return;
+        }
+
+        const card = document.getElementById("cardNumber").value.trim();
+        const year = document.getElementById("expiryYear").value.trim();
+        const cvv = document.getElementById("cvv").value.trim();
+
+        if (card.length !== 12 || isNaN(card)) {
+            Swal.fire("Invalid Card", "Card number must be 12 digits", "error");
+            return;
+        }
+
+        if (cvv.length !== 3 || isNaN(cvv)) {
+            Swal.fire("Invalid CVV", "CVV must be 3 digits", "error");
+            return;
+        }
+
+        const currentYear = new Date().getFullYear();
+
+        if (isNaN(year) || year < currentYear) {
+            Swal.fire("Invalid Year", "Expiry year is not valid", "error");
+            return;
+        }
+
+        Swal.fire("Success!", "Payment Processed Successfully!", "success");
+    });
+}
+</script>
+
+</html>

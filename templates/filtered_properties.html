@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Filtered Properties</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>Real Estate Portal</h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2>{{ property_type }} Properties</h2>
+
+    {% for property in properties %}
+    <div class="property-card">
+
+        <div class="property-image">
+            <img src="{{ url_for('static', filename='uploads/' + property.image) }}" alt="Property Image">
+        </div>
+
+        <div class="property-details">
+            <h3>{{ property.title }}</h3>
+            <p>City: {{ property.city }}</p>
+            <p class="desc">{{ property.description }}</p>
+            <p><strong>Price:</strong> ₹ {{ property.price }}</p>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

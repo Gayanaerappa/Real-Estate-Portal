@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: url("/static/OIP.jpg");
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #145a32;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<form method="POST">
+    <h3>Admin Login</h3>
+
+    <input name="username" placeholder="Username">
+    <input name="password" placeholder="Password" type="password">
+
+    <button type="submit">Login</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "SQLite Local",
+            "database": "Real_estate_Project/database.db"
+        }
+    ]
+}

@@ -1,0 +1,474 @@
+
+/* ===== PAGE BACKGROUND ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f2f2f2, #d6e4f0);
+}
+
+/* ===== CENTER FORM CARD ===== */
+.form-container {
+    width: 420px;
+    background: white;
+    padding: 25px;
+    margin: 40px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* ===== TITLE ===== */
+.title {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* ===== INPUT FIELDS ===== */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* ===== INLINE ROW ===== */
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+
+/* ============================= */
+/* ===== PROPERTY CARD UI ===== */
+/* ============================= */
+
+.property-card {
+    display: flex;
+    background: white;
+    margin: 20px auto;
+    width: 90%;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    padding: 15px;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.property-card:hover {
+    transform: scale(1.01);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== PROPERTY IMAGE ===== */
+.property-image {
+    width: 380px;
+    height: 250px;
+}    /* CHANGE SIZE HERE */
+    object-fit: cover;
+    border-radius: 10px;
+    margin-right: 20px;
+}
+
+/* ===== PROPERTY INFO ===== */
+.property-info {
+    flex: 1;
+}
+
+.property-info h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #333;
+}
+
+.property-info p {
+    margin: 4px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Price highlight */
+.property-info .price {
+    font-size: 18px;
+    font-weight: bold;
+    color: green;
+    margin-top: 8px;
+}
+
+/* ===== DETAILS BUTTON ===== */
+.details-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 14px;
+    background: blue;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.details-btn:hover {
+    background: darkblue;
+}
+
+/* ============================= */
+/* ===== NAVBAR ===== */
+/* ============================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+/* ============================= */
+/* ===== ABOUT PAGE ===== */
+/* ============================= */
+
+.about-container {
+    width: 90%;
+    margin: 50px auto;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    color: #145a32;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.about-image img {
+    width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+/* ============================= */
+/* ===== SERVICES ===== */
+/* ============================= */
+
+.services-container {
+    width: 80%;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.service-box {
+    background: white;
+    margin: 15px 0;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    text-align: left;
+}
+
+/* ============================= */
+/* ===== MOBILE RESPONSIVE ===== */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    .property-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .property-image {
+        width: 100%;
+        max-width: 250px;
+        height: auto;
+        margin: 0 0 10px 0;
+    }
+
+    .form-container {
+        width: 90%;
+    }
+}
+
+
+/* ===== LOGIN PAGE (MATCHED STYLE) ===== */
+
+.login-wrapper {
+    width: 420px;
+    margin: 80px auto;
+    text-align: center;
+}
+
+.login-wrapper h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Input with icons */
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin: 10px 0;
+    background: white;
+    padding: 10px;
+}
+
+.input-group i {
+    color: gray;
+    width: 30px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.input-group input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+}
+
+/* Rounded blue button */
+.login-btn {
+    width: 100%;
+    padding: 11px;
+    margin-top: 15px;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #0b5ed7;
+}
+
+.login-wrapper p {
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.login-wrapper a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ===== CONTACT PAGE ===== */
+
+.contact-container {
+    width: 500px;
+    margin: 80px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.contact-container h2 {
+    color: #145a32;
+    margin-bottom: 15px;
+}
+
+.contact-container p {
+    color: #444;
+    font-size: 14px;
+}
+
+.contact-box {
+    margin-top: 20px;
+    text-align: left;
+    background: #f8f9f9;
+    padding: 15px;
+    border-radius: 8px;
+}
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    border-radius: 6px;
+    padding: 10px;
+    min-width: 180px;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 8px;
+    color: black;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f5f7fa;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #0f172a;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+/* Page width */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* Title */
+.page-title {
+    margin-bottom: 20px;
+}
+
+/* ⭐ Property Card Layout */
+.property-card {
+    display: flex;
+    gap: 20px;              /* space between image and text */
+    padding: 20px;
+    margin: 20px 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.property-card img {
+    width: 320px;
+    border-radius: 10px;
+    margin-right: 10px;     /* little extra space */
+}
+
+.property-info {
+    padding-top: 10px;
+}
+
+/* Image */
+.property-image img {
+    width: 180px;
+    height: 100px;
+    object-fit: cover;
+}
+/* Details */
+.property-details {
+    margin-left: 20px;
+}
+
+.property-details h3 {
+    margin: 0 0 10px 0;
+}
+
+.property-details p {
+    margin: 6px 0;
+}
+
+/* Button */
+button {
+    margin-top: 10px;
+    padding: 8px 14px;
+    border: none;
+    background-color: #2563eb;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1e40af;
+}
+
+/* No Data */
+.no-data {
+    color: red;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-box {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    width: 280px;
+}
+
+.popup-box button {
+    margin-top: 10px;
+    padding: 6px 14px;
+    border: none;
+    background-color: #2563eb;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+ 

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <h2>Login</h2>
+
+    <form method="POST" action="/login">
+
+        <div class="input-group">
+            <i class="fa fa-envelope"></i>
+            <input type="text"
+                   name="username"
+                   placeholder="Email Address"
+                   required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-lock"></i>
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+
+    </form>
+
+    <p>
+        Don’t you have an account?
+        <a href="/register">Register here</a>
+    </p>
+
+    <!-- your login form here -->
+    <form method="POST">
+        ...
+    </form>
+
+    {% if error %}
+    <div class="popup-overlay">
+        <div class="popup-box">
+            <h3>Login Failed</h3>
+            <p>Invalid Username or Password</p>
+            <button onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <script>
+    function closePopup() {
+        document.querySelector(".popup-overlay").style.display = "none";
+    }
+    </script>
+    {% endif %}
+</div>
+
+</body>
+</html>

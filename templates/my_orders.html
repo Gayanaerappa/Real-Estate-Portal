@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+</head>
+<body>
+
+<h2>My Orders</h2>
+
+{% if orders %}
+<table border="1">
+    <tr>
+        <th>Order ID</th>
+        <th>Property ID</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Date</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.property_id }}</td>
+        <td>{{ order.amount }}</td>
+        <td>{{ order.payment_status }}</td>
+        <td>{{ order.order_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<p>No orders found.</p>
+{% endif %}
+
+</body>
+</html>
